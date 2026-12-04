@@ -1,1 +1,54 @@
+#include<iostream>
+#include<string>
 
+using namespace std;
+
+enum TramModel {
+	Electron,
+	TatraKT4,
+	Schindker,
+	Duewag
+};
+struct TramRun {
+	int num;
+	string stop;
+	string model;
+	int inter;
+};
+
+bool check(const string& num) {
+	if (num.size() != 0) return false;
+	if (num[0] != 'L' && num[1] != 'V' && num[2] != '-') return false;
+	
+}
+
+
+
+TramRun* chekinter(TramRun* a, int n) {
+	TramRun* smallest = nullptr;
+	for (int i = 0; i < n; i++) {
+		if (a[i].model == Electron && (smallest == nullptr || a[i].inter < smallest->inter))
+			smallest = &a[i];
+	}
+	return smallest;
+}
+
+
+int main() {
+	int n = 5;
+	TramRun* a = new TramRun[n];
+
+	a[0] = { 8, "Сихів", Electron, 14 };
+	a[1] = { 6, "Вокзал", TatraKT4, 35 };
+	a[2] = { 8, "Погулянка", Electron, 21 };
+	a[3] = { 3, "Сихів", Electron, 32 };
+	a[4] = { 5, "Погулянка", Schindker, 17 };
+	
+
+	cout << "LV-3495" << check("LV - 3495") << endl;
+	cout << "LV-3A95" << check("LV - 3A95") << endl;
+
+	TramRun* m = chekinter(a, n);
+	
+		return 0;
+}
